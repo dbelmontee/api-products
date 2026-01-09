@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package products;
+
+option go_package = "./src/pb/products";
+
+message Product {
+    int32 id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    int32 quantity = 5;
+}
+
+message ProductList {
+    repeated Product products = 1;
+}
+
+// ProductService provides operations for managing products in the catalog
+service ProductService {
+  // Create adds a new product to the catalog
+  rpc Create(Product) returns (Product);
+  // FindAll retrieves all products from the catalog
+  rpc FindAll(Product) returns (ProductList);
+}
+
